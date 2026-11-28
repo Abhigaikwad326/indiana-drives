@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
+
 import {
   ArrowRight,
   PhoneCall,
@@ -245,23 +246,24 @@ export default function AboutHero() {
       </section>
 
       {/* About details  */}
-      <section className="relative overflow-hidden bg-white py-24">
+      <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
         {/* Background Glow */}
-        <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-red-500/10 blur-[120px]" />
-        <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-red-600/10 blur-[150px]" />
+        <div className="absolute -left-20 top-10 h-60 w-60 rounded-full bg-red-500/10 blur-[90px] sm:-left-24 sm:top-20 sm:h-72 sm:w-72 sm:blur-[120px]" />
+        <div className="absolute right-0 bottom-0 h-72 w-72 rounded-full bg-red-600/10 blur-[100px] sm:h-96 sm:w-96 sm:blur-[150px]" />
 
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* LEFT IMAGE */}
+
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
-              className="relative"
+              className="relative order-1"
             >
               {/* Glow */}
-              <div className="absolute -inset-4 rounded-[35px] bg-gradient-to-br from-red-500/20 to-transparent blur-3xl" />
+              <div className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-red-500/20 to-transparent blur-3xl sm:-inset-4 sm:rounded-[35px]" />
 
               <motion.div
                 whileHover={{
@@ -269,46 +271,54 @@ export default function AboutHero() {
                   y: -8,
                 }}
                 transition={{ duration: 0.35 }}
-                className="relative overflow-hidden rounded-[32px] border border-red-100 bg-white p-4 shadow-2xl"
+                className="relative overflow-hidden rounded-3xl border border-red-100 bg-white p-3 shadow-2xl sm:p-4"
               >
                 <Image
                   src="/about/about-company.webp"
                   alt="Indiana Drives"
                   width={700}
                   height={800}
-                  className="rounded-[24px] object-cover"
+                  className="h-[320px] w-full rounded-2xl object-cover sm:h-[450px] lg:h-[650px]"
                 />
               </motion.div>
 
               {/* Floating Card */}
+
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{
                   repeat: Infinity,
                   duration: 4,
                 }}
-                className="absolute -right-6 bottom-8 rounded-2xl border border-red-100 bg-white p-6 shadow-xl"
+                className="absolute right-3 bottom-4 rounded-xl border border-red-100 bg-white p-3 shadow-xl sm:right-6 sm:bottom-8 sm:rounded-2xl sm:p-5 lg:-right-6 lg:p-6"
               >
-                <h3 className="text-4xl font-bold text-red-600">20+</h3>
-                <p className="mt-1 text-sm text-gray-600">
+                <h3 className="text-2xl font-bold text-red-600 sm:text-3xl lg:text-4xl">
+                  20+
+                </h3>
+
+                <p className="mt-1 text-xs text-gray-600 sm:text-sm">
                   Years of Trusted Service
                 </p>
               </motion.div>
             </motion.div>
-
             {/* RIGHT CONTENT */}
+
             <motion.div
               initial={{ opacity: 0, x: 60 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
+              className="order-2"
             >
               {/* Badge */}
-              <span className="inline-flex rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-600">
+
+              <span className="inline-flex rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold tracking-wide text-red-600 sm:text-sm">
                 ABOUT INDIANA DRIVES
               </span>
 
-              <h2 className="mt-6 text-4xl font-bold leading-tight text-black md:text-5xl">
+              {/* Heading */}
+
+              <h2 className="mt-5 text-3xl font-bold leading-tight text-black sm:text-4xl md:text-5xl lg:mt-6">
                 Engineering
                 <span className="bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent">
                   {" "}
@@ -317,7 +327,9 @@ export default function AboutHero() {
                 Since 2006
               </h2>
 
-              <p className="mt-8 text-lg leading-8 text-gray-600">
+              {/* Paragraph */}
+
+              <p className="mt-6 text-base leading-7 text-gray-600 sm:text-lg sm:leading-8 lg:mt-8">
                 Indiana Drives has been serving industries with reliable
                 <span className="font-semibold text-red-600">
                   {" "}
@@ -329,7 +341,7 @@ export default function AboutHero() {
                 and technical support for various industrial applications.
               </p>
 
-              <p className="mt-6 text-lg leading-8 text-gray-600">
+              <p className="mt-5 text-base leading-7 text-gray-600 sm:mt-6 sm:text-lg sm:leading-8">
                 As a trusted Danfoss Channel Partner, we proudly provide support
                 for multiple leading VFD brands including ABB, Siemens,
                 Schneider Electric, Delta, INVT, Innovance and many more,
@@ -338,7 +350,8 @@ export default function AboutHero() {
               </p>
 
               {/* Features */}
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2">
                 {features.map((item, index) => (
                   <motion.div
                     key={item}
@@ -352,10 +365,13 @@ export default function AboutHero() {
                     whileHover={{
                       y: -5,
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-red-500 hover:shadow-xl"
+                    className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-500 hover:shadow-xl"
                   >
-                    <CheckCircle2 className="h-5 w-5 text-red-600" />
-                    <span className="font-medium text-gray-700">{item}</span>
+                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-red-600" />
+
+                    <span className="text-sm font-medium text-gray-700 sm:text-base">
+                      {item}
+                    </span>
                   </motion.div>
                 ))}
               </div>

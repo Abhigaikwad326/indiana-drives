@@ -1,372 +1,442 @@
-import React from "react";
+// app/(wherever-your-route-lives)/maintenance-contracts-section.tsx
+//
+// Drop this straight into your page, below <Header /> and above <Footer />.
+// Both modules below (VFD and Control Panel) share the exact same two
+// components — <TypeCard /> and <SpecCard /> — driven purely by data arrays,
+// so every repeated block on the page is rendered with .map().
+//
+// Wherever an image is needed I've used next/image with a placeholder path
+// under /public/images/ — just drop your real files in and the paths will
+// resolve. Nothing else needs to change.
 
-/**
- * Annual Maintenance Contracts — VFD & Control Panel
- * Indiana Drives & Engineering
- *
- * Drop this in as: app/amc/page.tsx
- * Brand system: soft off-white background, near-black text, #C8291F as the
- * sole accent, white elevated cards, restrained Inter/system-ui type.
- * Responsive across mobile (base), sm, md, and lg breakpoints.
- */
+import Image from "next/image";
+
+import {
+  Sparkles,
+  Gauge,
+  Thermometer,
+  Activity,
+  ShieldCheck,
+  TrendingUp,
+  PhoneCall,
+  DollarSign,
+  CalendarClock,
+  Siren,
+  ClipboardCheck,
+  Award,
+  CheckCircle2,
+  Circle,
+  type LucideIcon,
+} from "lucide-react";
+
+// const oswald = Oswald({
+//   subsets: ["latin"],
+//   weight: ["500", "600", "700"],
+//   variable: "--font-display",
+// });
+
+// const inter = Inter({
+//   subsets: ["latin"],
+//   variable: "--font-body",
+// });
+
+// ---------------------------------------------------------------------------
+// Data — every repeating block on the page is just one of these arrays
+// ---------------------------------------------------------------------------
+
+type SpecItem = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
+
+type CoveragePoint = {
+  label: string;
+  included: boolean;
+};
 
 type ContractType = {
-  name: string;
   tag: string;
-  description: string;
-};
-
-type Item = {
   title: string;
   description: string;
+  coverage: CoveragePoint[];
 };
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C8291F]">
-      {children}
-    </p>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-}: {
-  eyebrow: string;
-  title: string;
-}) {
-  return (
-    <div className="mb-6 sm:mb-8 lg:mb-10">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-2 text-xl sm:text-2xl md:text-3xl lg:text-[34px] font-semibold text-neutral-900 tracking-tight">
-        {title}
-      </h2>
-      <div className="mt-3 sm:mt-4 h-px w-10 sm:w-12 bg-[#C8291F]" />
-    </div>
-  );
-}
-
-function SubHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-neutral-900 mb-3 sm:mb-4">
-      {children}
-    </h3>
-  );
-}
-
-function ContractTypeCard({ name, tag, description }: ContractType) {
-  return (
-    <div
-      className="group relative overflow-hidden rounded-md border border-[#eee] bg-white p-4 sm:p-5
-                 transition-all duration-300 ease-out
-                 hover:-translate-y-1 hover:border-[#C8291F]/30 hover:bg-[#FFFAF9]
-                 hover:shadow-[0_12px_30px_-12px_rgba(200,41,31,0.25)]"
-    >
-      <div
-        className="absolute top-0 left-0 h-[2px] w-10 bg-[#C8291F]
-                   transition-all duration-300 ease-out group-hover:w-full"
-      />
-      <div className="flex items-baseline justify-between gap-3 mb-2 flex-wrap">
-        <h4 className="font-semibold text-neutral-900 text-sm sm:text-[15px]">
-          {name}
-        </h4>
-        <span className="text-[10px] sm:text-[11px] font-medium text-[#C8291F] shrink-0">
-          {tag}
-        </span>
-      </div>
-      <p className="text-[13px] sm:text-sm text-neutral-500 leading-relaxed transition-colors duration-300 group-hover:text-neutral-600">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-function ListItem({ title, description, index }: Item & { index: number }) {
-  return (
-    <div
-      className="group relative flex gap-3 sm:gap-4 py-4 sm:py-5 px-3 -mx-3 rounded-md border-b border-[#eee] last:border-b-0
-                 transition-colors duration-300 hover:bg-[#FFFAF9]"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none select-none hidden sm:block absolute right-2 top-1/2 -translate-y-1/2
-                   text-4xl md:text-5xl font-bold text-neutral-100 transition-colors duration-300
-                   group-hover:text-[#C8291F]/10"
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="relative mt-[6px] sm:mt-[7px] h-[6px] w-[6px] shrink-0 bg-[#C8291F] transition-transform duration-300 group-hover:scale-150" />
-      <div className="relative pr-0 sm:pr-14 md:pr-16">
-        <p className="text-sm sm:text-[15px] font-medium text-neutral-900">
-          {title}
-        </p>
-        <p className="mt-1 text-[13px] sm:text-sm text-neutral-500 leading-relaxed max-w-md">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function BenefitItem({ title, description }: Item) {
-  return (
-    <div
-      className="group relative rounded-md border border-[#eee] bg-white p-4 sm:p-5
-                 transition-all duration-300 ease-out
-                 hover:-translate-y-1 hover:border-[#C8291F]/30
-                 hover:shadow-[0_12px_30px_-12px_rgba(200,41,31,0.25)]"
-    >
-      <span
-        className="inline-block h-[6px] w-[6px] sm:h-[7px] sm:w-[7px] rounded-full bg-neutral-300 mb-2.5 sm:mb-3
-                   transition-all duration-300 group-hover:bg-[#C8291F] group-hover:scale-125"
-      />
-      <p className="text-sm sm:text-[15px] font-semibold text-neutral-900">
-        {title}
-      </p>
-      <p className="mt-1.5 text-[13px] sm:text-sm text-neutral-500 leading-relaxed transition-colors duration-300 group-hover:text-neutral-600">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-const vfdContractTypes: ContractType[] = [
+const vfdTypes: ContractType[] = [
   {
-    name: "Comprehensive Maintenance Contract",
     tag: "CMC",
+    title: "Comprehensive Maintenance Contract",
     description:
       "Covers both service / labour charges and the cost of most spare parts.",
+    coverage: [
+      { label: "Service & Labour", included: true },
+      { label: "Spare Parts", included: true },
+    ],
   },
   {
-    name: "Non-Comprehensive (Ordinary) AMC",
-    tag: "Labour only",
+    tag: "Non-Comprehensive",
+    title: "Non-Comprehensive (Ordinary) AMC",
     description:
-      "Typically covers only the service and labour for regular maintenance and breakdown calls; spare parts are billed separately.",
+      "Covers only the service and labour for regular maintenance and breakdown calls — spare parts are billed separately.",
+    coverage: [
+      { label: "Service & Labour", included: true },
+      { label: "Spare Parts", included: false },
+    ],
   },
 ];
 
-const vfdActivities: Item[] = [
+const vfdActivities: SpecItem[] = [
   {
+    icon: Sparkles,
     title: "Cleaning & Inspection",
     description:
       "Dismantling and cleaning of power boards, control boards, bus bars, and heat sink chambers to remove dust and debris.",
   },
   {
+    icon: Gauge,
     title: "Component Testing",
     description:
-      "Testing of IGBTs, thyristors, DC link capacitors, and cooling fans to ensure they are within operational limits.",
+      "Testing of IGBTs, thyristors, DC link capacitors, and cooling fans to ensure they stay within operational limits.",
   },
   {
+    icon: Thermometer,
     title: "Thermal Management",
     description:
-      "Checking the status of thermal paste and re-applying it if dry to prevent overheating.",
+      "Checking the status of thermal paste and re-applying it when dry to prevent overheating.",
   },
   {
+    icon: Activity,
     title: "Performance Verification",
     description:
       "Measuring voltage levels, verifying proper airflow, and testing the drive under full load conditions.",
   },
 ];
 
-const vfdBenefits: Item[] = [
+const vfdBenefits: SpecItem[] = [
   {
+    icon: ShieldCheck,
     title: "Minimized Downtime",
     description:
       "Proactive maintenance identifies potential component failures before they cause a system shutdown.",
   },
   {
+    icon: TrendingUp,
     title: "Extended Equipment Life",
     description:
       "Regular servicing and cleaning significantly increase the lifespan of sensitive electronic components.",
   },
   {
+    icon: PhoneCall,
     title: "Priority Support",
     description:
-      "Contract holders often receive faster response times and preferential scheduling for emergency breakdown services.",
+      "Contract holders receive faster response times and preferential scheduling for emergency breakdown services.",
   },
   {
+    icon: DollarSign,
     title: "Predictable Budgeting",
     description:
-      "Fixed annual costs help businesses avoid surprise expenses from major repairs.",
+      "Fixed annual costs help businesses avoid surprise expenses from major emergency repairs.",
   },
 ];
 
-const panelContractTypes: ContractType[] = [
+const panelTypes: ContractType[] = [
   {
-    name: "Comprehensive AMC",
     tag: "CAMC",
+    title: "Comprehensive AMC",
     description:
-      "Covers both labor and the cost of spare parts and components, e.g. PLCs, PCBs, or circuit breakers.",
+      "Covers both labour and the cost of spare parts and components — e.g. PLCs, PCBs, or circuit breakers.",
+    coverage: [
+      { label: "Labour", included: true },
+      { label: "Spare Parts", included: true },
+    ],
   },
   {
-    name: "Non-Comprehensive / Labour-Only AMC",
-    tag: "Labour only",
+    tag: "Non-Comprehensive",
+    title: "Non-Comprehensive / Labour-Only AMC",
     description:
-      "Covers only the service and labor charges. Any replacement parts required are billed separately to the customer.",
+      "Covers only the service and labour charges. Any replacement parts required are billed separately to the customer.",
+    coverage: [
+      { label: "Labour", included: true },
+      { label: "Spare Parts", included: false },
+    ],
   },
 ];
 
-const panelScope: Item[] = [
+const panelScope: SpecItem[] = [
   {
+    icon: CalendarClock,
     title: "Preventive Maintenance",
     description:
-      "Routine visits, often quarterly or monthly, for cleaning, lubrication of moving parts, and tightening of electrical connections.",
+      "Routine visits — often quarterly or monthly — for cleaning, lubrication of moving parts, and tightening of electrical connections.",
   },
   {
+    icon: Siren,
     title: "Emergency Support",
     description:
       "On-call assistance for sudden breakdowns, typically with a guaranteed response time, e.g. 24/7 support.",
   },
   {
+    icon: ClipboardCheck,
     title: "Testing & Diagnostics",
     description:
       "Load testing, insulation resistance measurement, and software / firmware updates for PLC and SCADA-based panels.",
   },
   {
+    icon: ShieldCheck,
     title: "Safety Compliance",
     description:
       "Ensuring the panel meets local safety standards through regular grounding and circuit protection checks.",
   },
 ];
 
-const panelBenefits: Item[] = [
+const panelBenefits: SpecItem[] = [
   {
+    icon: DollarSign,
     title: "Cost Predictability",
     description:
       "Helps avoid sudden, large expenses by converting maintenance into a fixed annual cost.",
   },
   {
+    icon: Award,
     title: "Expert Care",
     description:
-      "Access to specialized technicians who are familiar with specific brands like ABB, Siemens, or Schneider Electric.",
+      "Access to specialized technicians familiar with specific brands like ABB, Siemens, or Schneider Electric.",
   },
   {
+    icon: TrendingUp,
     title: "Priority Service",
     description:
-      "AMC customers often receive priority over on-call requests during peak times or emergencies.",
+      "AMC customers receive priority over on-call requests during peak times or emergencies.",
   },
 ];
 
-export default function AMCPage() {
+// ---------------------------------------------------------------------------
+// Shared building blocks
+// ---------------------------------------------------------------------------
+
+function ModuleBand({
+  eyebrow,
+  title,
+  subtitle,
+  imageSrc,
+  imageAlt,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  imageSrc: string;
+  imageAlt: string;
+}) {
   return (
-    <main className="relative min-h-screen bg-[#FAF8F7] overflow-hidden">
-      {/* soft decorative glow — signature touch, very low opacity */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-32 -right-32 sm:-top-40 sm:-right-40 h-72 w-72 sm:h-[420px] sm:w-[420px] lg:h-[480px] lg:w-[480px] rounded-full
-                   bg-[#C8291F]/[0.06] blur-3xl"
+    <div className="relative overflow-hidden rounded-2xl border-b-4 border-[#C8291F] bg-black">
+      <Image
+        src={imageSrc}
+        alt={imageAlt}
+        fill
+        className="object-cover opacity-20 mix-blend-luminosity"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-[40%] -left-32 sm:-left-40 h-60 w-60 sm:h-[300px] sm:w-[300px] lg:h-[360px] lg:w-[360px] rounded-full
-                   bg-[#C8291F]/[0.04] blur-3xl"
-      />
-
-      <div className="relative max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto px-5 sm:px-6 md:px-8 py-10 sm:py-16 lg:py-20">
-        {/* Header */}
-        <header className="mb-10 sm:mb-12 lg:mb-14">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-8 sm:mb-10 font">
-            <span className="text-sm font-semibold text-neutral-900">
-              Indiana <span className=" text-[#C8291F]">Drives</span>
-            </span>
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-wide text-neutral-400">
-              Service Agreements
-            </span>
-          </div>
-          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C8291F] mb-2">
-            Annual Maintenance Contracts
-          </p>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-semibold text-neutral-900 tracking-tight">
-            VFD &amp; Control Panel
-          </h1>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-[15px] text-neutral-500 max-w-xl lg:max-w-2xl leading-relaxed">
-            Specialized service agreements designed to ensure the reliable,
-            efficient, and uninterrupted operation of industrial automation
-            equipment.
-          </p>
-        </header>
-
-        {/* VFD AMC */}
-        <section className="mb-12 sm:mb-14 lg:mb-16">
-          <SectionHeading
-            eyebrow="Part 01"
-            title="Annual Maintenance Contract (VFD)"
-          />
-          <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed mb-8 sm:mb-10">
-            AMCs for AC Drives, also known as Variable Frequency Drives, ensure
-            reliable and uninterrupted operation. Unlike standard air
-            conditioning AMCs, these focus on the power electronics, control
-            boards, and cooling systems of the drive units to prevent costly
-            industrial downtime.
-          </p>
-
-          <SubHeading>Types of Maintenance Contracts</SubHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8 sm:mb-10">
-            {vfdContractTypes.map((c) => (
-              <ContractTypeCard key={c.tag} {...c} />
-            ))}
-          </div>
-
-          <SubHeading>Key Maintenance Activities</SubHeading>
-          <div className="mb-8 sm:mb-10">
-            {vfdActivities.map((a, i) => (
-              <ListItem key={a.title} index={i} {...a} />
-            ))}
-          </div>
-
-          <SubHeading>Benefits of an AMC</SubHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            {vfdBenefits.map((b) => (
-              <BenefitItem key={b.title} {...b} />
-            ))}
-          </div>
-        </section>
-
-        {/* Control Panel AMC */}
-        <section>
-          <SectionHeading eyebrow="Part 02" title="Control Panel AMC" />
-          <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed mb-8 sm:mb-10">
-            AMCs for control panels are service agreements between a business
-            and a service provider — often the manufacturer or a specialized
-            engineering firm — to ensure the regular inspection, cleaning, and
-            repair of electrical or automation panels over a 12-month period.
-            These contracts are critical for minimizing costly industrial
-            downtime and extending the lifespan of expensive equipment.
-          </p>
-
-          <SubHeading>Types of Maintenance Contracts</SubHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8 sm:mb-10">
-            {panelContractTypes.map((c) => (
-              <ContractTypeCard key={c.tag} {...c} />
-            ))}
-          </div>
-
-          <SubHeading>Standard Scope of Work</SubHeading>
-          <div className="mb-8 sm:mb-10">
-            {panelScope.map((s, i) => (
-              <ListItem key={s.title} index={i} {...s} />
-            ))}
-          </div>
-
-          <SubHeading>Benefits of Having an AMC</SubHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {panelBenefits.map((b) => (
-              <BenefitItem key={b.title} {...b} />
-            ))}
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="mt-14 sm:mt-16 lg:mt-20 pt-6 sm:pt-8 border-t border-[#eee] flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0 text-center sm:text-left">
-          <p className="text-[10px] sm:text-[11px] text-neutral-400">
-            Indiana Drives &amp; Engineering Pvt. Ltd.
-          </p>
-          <p className="text-[10px] sm:text-[11px] text-neutral-400">
-            Annual Maintenance Contracts
-          </p>
-        </footer>
+      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-[#a6201c]" />
+      <div className="relative z-10 px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <p className="font-mono text-xs tracking-[0.25em] text-[#FF6B5E] sm:text-sm">
+          {eyebrow.toUpperCase()}
+        </p>
+        <h2
+          className={` mt-2 text-3xl font-semibold uppercase tracking-tight text-white sm:text-4xl lg:text-5xl`}
+        >
+          {title}
+        </h2>
+        <p className="mt-1 text-lg font-medium text-[#C8291F] sm:text-xl">
+          {subtitle}
+        </p>
       </div>
+    </div>
+  );
+}
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h3
+      className={`relative inline-block text-xl font-semibold uppercase tracking-wide text-[#0A0A0A] sm:text-2xl`}
+    >
+      {children}
+      <span className="absolute -bottom-2 left-0 h-[3px] w-10 bg-[#C8291F]" />
+    </h3>
+  );
+}
+
+function CoverageBadge({ label, included }: CoveragePoint) {
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      {included ? (
+        <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[#C8291F]" />
+      ) : (
+        <Circle className="h-4 w-4 flex-shrink-0 text-gray-300" />
+      )}
+      <span className={included ? "text-[#0A0A0A]" : "text-gray-400"}>
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function TypeCard({ tag, title, description, coverage }: ContractType) {
+  return (
+    <div className="flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8291F]/40 hover:shadow-md sm:p-7">
+      <span className="inline-block w-fit rounded-full bg-[#0A0A0A] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white">
+        {tag}
+      </span>
+      <h4
+        className={`mt-4 text-lg font-semibold leading-snug text-[#0A0A0A] sm:text-xl`}
+      >
+        {title}
+      </h4>
+      <p className="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
+        {description}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-100 pt-4">
+        {coverage.map((point) => (
+          <CoverageBadge key={point.label} {...point} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SpecCard({ icon: Icon, title, description }: SpecItem) {
+  return (
+    <div className="group flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8291F]/40 hover:shadow-md">
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FBEAE8] text-[#C8291F] transition group-hover:bg-[#C8291F] group-hover:text-white">
+        <Icon className="h-5 w-5" />
+      </div>
+      <h4
+        className={` mt-4 text-base font-semibold leading-snug text-[#0A0A0A] sm:text-lg`}
+      >
+        {title}
+      </h4>
+      <p className="mt-2 text-sm leading-relaxed text-gray-600">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Page section
+// ---------------------------------------------------------------------------
+
+export default function MaintenanceContractsSection() {
+  return (
+    <main className={` bg-white font-[var(--font-body)]`}>
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:space-y-20 sm:px-6 sm:py-16 lg:space-y-24 lg:px-8 lg:py-20">
+        {/* ===================== VFD MODULE ===================== */}
+        <section>
+          <ModuleBand
+            eyebrow="Drive Maintenance"
+            title="Annual Maintenance Contract"
+            subtitle="VFD"
+            imageSrc="/images/vfd-drive-cabinet.jpg"
+            imageAlt="Technician servicing a VFD drive cabinet"
+          />
+
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-gray-600 sm:mt-8 sm:text-base">
+            Annual Maintenance Contracts (AMC) for AC Drives — also known as
+            Variable Frequency Drives or VFDs — are specialized service
+            agreements designed to ensure the reliable, efficient, and
+            uninterrupted operation of industrial automation equipment. Unlike
+            standard air-conditioning AMCs, these focus on the power
+            electronics, control boards, and cooling systems of the drive units
+            to prevent costly industrial downtime.
+          </p>
+
+          {/* Types */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Types of Maintenance Contracts</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+              {vfdTypes.map((type) => (
+                <TypeCard key={type.tag} {...type} />
+              ))}
+            </div>
+          </div>
+
+          {/* Key activities */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Key Maintenance Activities</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+              {vfdActivities.map((item) => (
+                <SpecCard key={item.title} {...item} />
+              ))}
+            </div>
+          </div>
+
+          {/* Benefits */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Benefits of an AMC</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+              {vfdBenefits.map((item) => (
+                <SpecCard key={item.title} {...item} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Divider */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+
+        {/* =================== CONTROL PANEL MODULE =================== */}
+        <section>
+          <ModuleBand
+            eyebrow="Panel Maintenance"
+            title="Annual Maintenance Contract"
+            subtitle="Control Panel"
+            imageSrc="/images/control-panel-electrical.jpg"
+            imageAlt="Electrical control panel with PLC and circuit breakers"
+          />
+
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-gray-600 sm:mt-8 sm:text-base">
+            Annual Maintenance Contracts (AMCs) for control panels are service
+            agreements between a business and a service provider — often the
+            manufacturer or a specialized engineering firm — to ensure the
+            regular inspection, cleaning, and repair of electrical or automation
+            panels over a 12-month period. These contracts are critical for
+            minimizing costly industrial downtime and extending the lifespan of
+            expensive equipment.
+          </p>
+
+          {/* Types */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Types of Maintenance Contracts</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+              {panelTypes.map((type) => (
+                <TypeCard key={type.tag} {...type} />
+              ))}
+            </div>
+          </div>
+
+          {/* Scope of work */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Standard Scope of Work</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+              {panelScope.map((item) => (
+                <SpecCard key={item.title} {...item} />
+              ))}
+            </div>
+          </div>
+
+          {/* Benefits */}
+          <div className="mt-10 sm:mt-12">
+            <SectionHeading>Benefits of Having an AMC</SectionHeading>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
+              {panelBenefits.map((item) => (
+                <SpecCard key={item.title} {...item} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Closing flourish — echoes the red/black corner accent from the
+          reference artwork */}
+      <div className="h-2 w-full bg-gradient-to-r from-[#0A0A0A] via-[#C8291F] to-[#0A0A0A]" />
     </main>
   );
 }

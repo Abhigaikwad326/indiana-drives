@@ -5,11 +5,13 @@ import { Phone, Mail, MapPin, Clock, User } from "lucide-react";
 // import { Facebook, Instagram, Linkedin } from "lucide-react";
 
 const quickLinks = [
-  { name: "VFD Repair", href: "/VFD" },
-  { name: "AMC", href: "/amc" },
+  // { name: "VFD Repair", href: "/VFD" },
+  // { name: "AMC", href: "/amc" },
   { name: "Export", href: "/export" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
+  { name: "FAQs", href: "/faq" },
+  { name: "Blog", href: "/blog" },
 ];
 
 export default function Footer() {
@@ -39,23 +41,60 @@ export default function Footer() {
             <div className="mt-6 flex items-center gap-4">
               <Link
                 href="#"
-                className="rounded-full bg-white/10 p-2 transition hover:bg-red-600 hover:text-white"
+                className="rounded-full bg-white p-2 transition  hover:text-white"
               >
-                <User size={18} />
+                <Image
+                  src="/icons/envelope-solid-full.svg"
+                  alt="Mail"
+                  width={24}
+                  height={24}
+                />
               </Link>
 
               <Link
                 href="#"
-                className="rounded-full bg-white/10 p-2 transition hover:bg-red-600 hover:text-white"
+                className="rounded-full bg-white p-2 transition  hover:text-white"
               >
-                <User size={18} />
+                <Image
+                  src="/icons/linkedin-in-brands-solid-full.svg"
+                  alt="LinkedIn"
+                  width={24}
+                  height={24}
+                />
               </Link>
 
               <Link
                 href="#"
-                className="rounded-full bg-white/10 p-2 transition hover:bg-red-600 hover:text-white"
+                className="rounded-full bg-white p-2 transition  hover:text-white"
               >
-                <User size={18} />
+                <Image
+                  src="/icons/facebook-f-brands-solid-full.svg"
+                  alt="Instagram"
+                  width={24}
+                  height={24}
+                />
+              </Link>
+              <Link
+                href="#"
+                className="rounded-full bg-white p-2 transition  hover:text-white"
+              >
+                <Image
+                  src="/icons/whatsapp-brands-solid-full.svg"
+                  alt="WhatApps"
+                  width={24}
+                  height={24}
+                />
+              </Link>
+              <Link
+                href="#"
+                className="rounded-full bg-white p-2 transition  hover:text-white"
+              >
+                <Image
+                  src="/icons/youtube-brands-solid-full.svg"
+                  alt="WhatApps"
+                  width={24}
+                  height={24}
+                />
               </Link>
             </div>
           </div>
@@ -158,9 +197,9 @@ export default function Footer() {
               Terms & Conditions
             </Link>
 
-            <Link href="./components/disclimer" className="hover:text-red-500">
+            {/* <Link href="./components/disclimer" className="hover:text-red-500">
               Disclaimer
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

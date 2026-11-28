@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle,
@@ -36,8 +37,9 @@ const stats = [
 const services = [
   {
     id: "01",
-    title: "Repair Services",
+    title: "VFD Services",
     image: "/vfd_repair.png",
+    href: "/VFD",
     description: "Precision repair solutions to restore peak performance.",
     items: [
       "VFD Repair Services",
@@ -50,8 +52,9 @@ const services = [
   },
   {
     id: "02",
-    title: "Maintenance",
-    image: "/maintenance.png",
+    title: " Annual Maintenance Contract.",
+    image: "/service/handshake.png",
+    href: "/amc",
     description: "Preventive maintenance for reliable industrial operations.",
     items: [
       "AMC Support",
@@ -64,9 +67,11 @@ const services = [
   },
   {
     id: "03",
-    title: "Automation",
-    image: "/automation.png",
-    description: "Automation solutions for enhanced productivity.",
+    href: "/motor",
+    title: "Motors Repair",
+    image: "/service/motorsrepair.png",
+    description:
+      "Advanced automation solutions for enhanced productivity and operational efficiency",
     items: [
       "PLC Programming",
       "HMI Development",
@@ -88,6 +93,19 @@ const brands = [
   "/brandimages/rcf.webp",
   "/brandimages/ub.webp",
 ];
+const partners = [
+  "/partner/ABB_Group-Logo.wine.svg",
+  "/partner/danfoss.jpeg",
+  "/partner/delta.png",
+  "/partner/simens.png",
+  "/partner/weg.png",
+  "/partner/ABB_Group-Logo.wine.svg",
+  "/partner/danfoss.jpeg",
+  "/partner/delta.png",
+  "/partner/simens.png",
+  "/partner/weg.png",
+];
+
 export default function Home() {
   return (
     <main>
@@ -224,76 +242,79 @@ export default function Home() {
       </section>
       <section>
         <div className="">
-          <p className="text-2xl font-bold text-red-600 mb-6 text-center">
-            Our Services
-            <p className="text-black text-5xl font-light text-center">
+          <div className="text-center mb-6">
+            <p className="text-2xl font-bold text-red-600">Our Services</p>
+
+            <p className="text-black text-5xl font-light mt-2">
               End-to-End Solution for Every Industrial Need
             </p>
-            <p className="text-black text-lg font-light text-center mt-4">
-              {" "}
-              From diagnostics to deployment , we provide complete support{" "}
-              <br /> to keep ypur operations running smoothgly and
-              efficiently{" "}
+
+            <p className="text-black text-lg font-light mt-4">
+              From diagnostics to deployment, we provide complete support
+              <br />
+              to keep your operations running smoothly and efficiently.
             </p>
-          </p>
+          </div>
           {/* Service Cards */}
           <section className="py-16 bg-gray-50">
             <div className="max-w-7xl mx-auto px-5">
               <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
                 {services.map((service) => (
-                  <div
-                    key={service.id}
-                    className="bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 p-6"
-                  >
-                    {/* Header */}
-                    <div className="flex justify-between items-center mb-5">
-                      <div className="flex items-center gap-3">
-                        <div className="w-14 h-14 bg-red-600 rounded-xl flex items-center justify-center">
-                          <Settings className="text-white" size={28} />
+                  <Link href={service.href} key={service.id}>
+                    <div
+                      key={service.id}
+                      className="bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 p-6"
+                    >
+                      {/* Header */}
+                      <div className="flex justify-between items-center mb-5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-14 h-14 bg-red-600 rounded-xl flex items-center justify-center">
+                            <Settings className="text-white" size={28} />
+                          </div>
+
+                          <h3 className="text-xl font-bold text-gray-900">
+                            {service.title}
+                          </h3>
                         </div>
 
-                        <h3 className="text-xl font-bold text-gray-900">
-                          {service.title}
-                        </h3>
+                        <span className="text-4xl font-bold text-red-600">
+                          {service.id}
+                        </span>
                       </div>
 
-                      <span className="text-4xl font-bold text-red-600">
-                        {service.id}
-                      </span>
-                    </div>
+                      {/* Image */}
+                      <div className="overflow-hidden rounded-xl">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          width={600}
+                          height={350}
+                          className="w-full h-52 object-cover hover:scale-105 transition duration-500"
+                        />
+                      </div>
 
-                    {/* Image */}
-                    <div className="overflow-hidden rounded-xl">
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        width={600}
-                        height={350}
-                        className="w-full h-52 object-cover hover:scale-105 transition duration-500"
-                      />
-                    </div>
+                      {/* Description */}
+                      <p className="text-gray-600 mt-5 leading-7">
+                        {service.description}
+                      </p>
 
-                    {/* Description */}
-                    <p className="text-gray-600 mt-5 leading-7">
-                      {service.description}
-                    </p>
-
-                    {/* List */}
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-3 mt-6">
-                      {service.items.map((item) => (
-                        <div
-                          key={item}
-                          className="flex items-center gap-2 text-sm text-gray-700"
-                        >
-                          <CheckCircle2
-                            size={16}
-                            className="text-red-600 flex-shrink-0"
-                          />
-                          <span>{item}</span>
-                        </div>
-                      ))}
+                      {/* List */}
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-3 mt-6">
+                        {service.items.map((item) => (
+                          <div
+                            key={item}
+                            className="flex items-center gap-2 text-sm text-gray-700"
+                          >
+                            <CheckCircle2
+                              size={16}
+                              className="text-red-600 flex-shrink-0"
+                            />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -302,16 +323,16 @@ export default function Home() {
       </section>
       <section className="bg-white py-10">
         <div className="max-w-7xl mx-auto px-6 h-full">
-          <p className="text-xs font-bold uppercase text-red-600 mb-5">
+          <p className="text-md font-semibold uppercase text-red-500  mb-5">
             Trusted By Industry Leaders
           </p>
 
-          <div className="relative overflow-hidden">
+          <div className="relative ">
             {/* Left Fade */}
-            <div className="absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-white to-transparent z-10" />
+            {/* <div className="absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-white to-transparent z-10" /> */}
 
             {/* Right Fade */}
-            <div className="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10" />
+            {/* <div className="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10" /> */}
 
             <div className="flex w-max animate-marquee gap-14 h-25 items-center">
               {[...brands, ...brands].map((logo, index) => (
@@ -329,6 +350,42 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+      <section className=" overflow-hidden mb-4">
+        <div className="max-w-7xl mx-auto px-6  mb-10">
+          <p className="text-red-500 font-semibold uppercase tracking-[3px] text-sm">
+            Partner With Us
+          </p>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-white mt-3">
+            Join Our Growing Network of Partners
+          </h2>
+        </div>
+
+        <div className="relative">
+          {/* Left Fade */}
+          {/* <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-black to-transparent z-10" /> */}
+
+          {/* Right Fade */}
+          {/* <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white to-transparent z-10" /> */}
+
+          <div className="flex w-max animate-marquee-reverse gap-16 items-center">
+            {[...partners, ...partners].map((logo, index) => (
+              <div
+                key={index}
+                className="flex h-20 w-48 items-center justify-center rounded-xl x-6 shadow-lg flex-shrink-0"
+              >
+                <Image
+                  src={logo} // Replace with your logo
+                  alt="Partner Logo"
+                  width={140}
+                  height={60}
+                  className="object-contain"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

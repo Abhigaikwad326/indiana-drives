@@ -1,5 +1,5 @@
 import Header from "../components/ui/header/page";
-
+import Footer from "../components/ui/footer";
 export default function PublicLayout({
   children,
 }: {
@@ -10,6 +10,7 @@ export default function PublicLayout({
       <Header />
 
       <main>{children}</main>
+      <Footer />
     </>
   );
 }

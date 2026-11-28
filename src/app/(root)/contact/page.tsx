@@ -1,5 +1,6 @@
 "use client";
-
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -47,6 +48,52 @@ const locations = [
 ];
 
 export default function ContactHero() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+
+    setIsSubmitting(true);
+    setFormMessage("");
+
+    const formData = new FormData(form);
+
+    const enquiryData = {
+      fullName: formData.get("fullName"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      mobile: formData.get("mobile"),
+      service: formData.get("service"),
+      message: formData.get("message"),
+      privacyConsent: formData.get("privacyConsent") === "on",
+    };
+
+    try {
+      const response = await fetch("http://localhost:5000/api/enquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(enquiryData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Submission failed");
+      }
+
+      setFormMessage("Your enquiry has been submitted successfully!");
+      form.reset();
+    } catch (error) {
+      setFormMessage(
+        error instanceof Error ? error.message : "Something went wrong.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <main>
       <section className="relative overflow-hidden bg-white">
@@ -244,7 +291,7 @@ export default function ContactHero() {
                   shortly.
                 </p>
 
-                <form className="mt-8 space-y-6">
+                <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
                       <label className="mb-2 block text-sm font-medium text-gray-700">
@@ -254,6 +301,8 @@ export default function ContactHero() {
                       <input
                         type="text"
                         placeholder="John Doe"
+                        name="fullName"
+                        required
                         className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600"
                       />
                     </div>
@@ -266,6 +315,7 @@ export default function ContactHero() {
                       <input
                         type="text"
                         placeholder="ABC Pvt Ltd"
+                        name="company"
                         className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600"
                       />
                     </div>
@@ -279,6 +329,8 @@ export default function ContactHero() {
                       <input
                         type="email"
                         placeholder="you@example.com"
+                        name="email"
+                        required
                         className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600"
                       />
                     </div>
@@ -291,6 +343,8 @@ export default function ContactHero() {
                       <input
                         type="tel"
                         placeholder="+91 XXXXX XXXXX"
+                        name="mobile"
+                        required
                         className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600"
                       />
                     </div>
@@ -303,6 +357,8 @@ export default function ContactHero() {
                     <select
                       className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-red-600"
                       defaultValue=""
+                      name="service"
+                      required
                     >
                       <option value="" disabled>
                         Choose a Service
@@ -325,12 +381,16 @@ export default function ContactHero() {
                     <textarea
                       rows={6}
                       placeholder="Tell us about your project or service requirement..."
+                      name="message"
+                      required
                       className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600 resize-none"
                     />
                   </div>
                   <label className="flex items-start gap-3 text-sm text-gray-600">
                     <input
                       type="checkbox"
+                      name="privacyConsent"
+                      required
                       className="mt-1 h-4 w-4 accent-red-600"
                     />
 
@@ -343,11 +403,17 @@ export default function ContactHero() {
                       inquiry.
                     </span>
                   </label>
+                  {formMessage && (
+                    <p className="text-sm font-medium text-center text-gray-700">
+                      {formMessage}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-red-600 px-6 py-4 font-semibold text-white transition-all duration-300 hover:bg-red-700 hover:shadow-lg"
+                    disabled={isSubmitting}
+                    className="w-full rounded-xl bg-red-600 px-6 py-4 font-semibold text-white transition-all duration-300 hover:bg-red-700 hover:shadow-lg disabled:opacity-60"
                   >
-                    Send Inquiry
+                    {isSubmitting ? "Submitting..." : "Send Inquiry"}
                   </button>
                 </form>
               </div>
