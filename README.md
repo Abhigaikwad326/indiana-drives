@@ -42,3 +42,19 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 }
 w
 hi bro
+
+SUPPORT PASSSWORD
+{
+"name": "Support Staff",
+"email": "support@example.com",
+"password": "Support@123"
+}
+
+Feature Admin Support
+Dashboard Full Limited
+View Enquiries Yes Yes
+Update Status Yes Yes
+WhatsApp / Email Yes Yes
+Delete Enquiry Yes No
+Admin Management Yes No
+Settings Yes No

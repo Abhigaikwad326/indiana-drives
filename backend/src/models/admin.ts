@@ -4,7 +4,7 @@ export interface IAdmin extends Document {
   name: string;
   email: string;
   password: string;
-  role: string;
+  role: "admin" | "support";
   isEmailVerified: boolean;
   emailOtpHash?: string;
   emailOtpExpiresAt?: Date;
@@ -33,13 +33,15 @@ const adminSchema = new Schema<IAdmin>(
 
     role: {
       type: String,
-      enum: ["super-admin", "admin"],
-      default: "admin",
+      enum: ["admin", "support"],
+      default: "support",
     },
+
     isEmailVerified: {
       type: Boolean,
       default: false,
     },
+
     emailOtpHash: {
       type: String,
       select: false,

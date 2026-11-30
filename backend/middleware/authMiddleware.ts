@@ -1,19 +1,19 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
-interface AuthRequest extends Request {
-  admin?: {
-    id: string;
-    email: string;
-    role: string;
-  };
+declare global {
+  namespace Express {
+    interface Request {
+      admin?: {
+        id: string;
+        email: string;
+        role: string;
+      };
+    }
+  }
 }
 
-const authMiddleware = (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction,
-) => {
+const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -45,6 +45,22 @@ const authMiddleware = (
       message: "Invalid or expired token",
     });
   }
+};
+
+// Super Admin Only Middleware
+export const requireAdmin = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  if (!req.admin || req.admin.role !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Access denied. Super Admin permission required.",
+    });
+  }
+
+  next();
 };
 
 export default authMiddleware;
