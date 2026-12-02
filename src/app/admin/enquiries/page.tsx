@@ -54,7 +54,16 @@ export default function EnquiriesPage() {
           throw new Error(result.message || "Unable to fetch enquiries");
         }
 
-        setEnquiries(result.data || []);
+        // Supports both raw array and { data: [] } response
+        const enquiryList = Array.isArray(result)
+          ? result
+          : Array.isArray(result.data)
+            ? result.data
+            : Array.isArray(result.enquiries)
+              ? result.enquiries
+              : [];
+
+        setEnquiries(enquiryList);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
@@ -65,7 +74,6 @@ export default function EnquiriesPage() {
     fetchEnquiries();
   }, [router]);
 
-  // Update Enquiry Status using PATCH API
   const handleStatusChange = async (enquiryId: string, newStatus: string) => {
     const token = localStorage.getItem("adminToken");
 
@@ -105,11 +113,11 @@ export default function EnquiriesPage() {
         throw new Error(result.message || "Status update failed");
       }
 
+      const updatedStatus = result.data?.status || result.status || newStatus;
+
       setEnquiries((previous) =>
         previous.map((item) =>
-          item._id === enquiryId
-            ? { ...item, status: result.data.status }
-            : item,
+          item._id === enquiryId ? { ...item, status: updatedStatus } : item,
         ),
       );
     } catch (err) {
@@ -119,11 +127,9 @@ export default function EnquiriesPage() {
     }
   };
 
-  // Open WhatsApp with a pre-filled message
   const handleWhatsApp = (item: Enquiry) => {
     let mobile = item.mobile.replace(/\D/g, "");
 
-    // Add India country code if number has only 10 digits
     if (mobile.length === 10) {
       mobile = "91" + mobile;
     }
@@ -132,7 +138,11 @@ export default function EnquiriesPage() {
 
 Thank you for contacting Indiana Drives.
 
-We received your enquiry regarding ${item.service}. Our team will contact you shortly.
+We received your enquiry regarding ${item.service}.
+
+Your message: ${item.message}
+
+Our team will contact you shortly.
 
 Regards,
 Indiana Drives Team`;
@@ -142,7 +152,6 @@ Indiana Drives Team`;
     window.open(whatsappURL, "_blank");
   };
 
-  // Open Email application
   const handleEmail = (item: Enquiry) => {
     const subject = "Regarding Your Enquiry - Indiana Drives";
 
@@ -150,7 +159,11 @@ Indiana Drives Team`;
 
 Thank you for contacting Indiana Drives.
 
-We received your enquiry regarding ${item.service}. Our team will contact you shortly.
+We received your enquiry regarding ${item.service}.
+
+Your message: ${item.message}
+
+Our team will contact you shortly.
 
 Regards,
 Indiana Drives Team`;
@@ -168,6 +181,7 @@ Indiana Drives Team`;
         <h1 className="text-2xl font-bold text-slate-900">
           Customer Enquiries
         </h1>
+
         <p className="mt-1 text-sm text-slate-500">
           Manage all customer enquiries from Indiana Drives.
         </p>
@@ -176,6 +190,7 @@ Indiana Drives Team`;
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">Total Enquiries</p>
+
           <h2 className="mt-2 text-3xl font-bold text-slate-900">
             {enquiries.length}
           </h2>
@@ -183,6 +198,7 @@ Indiana Drives Team`;
 
         <div className="rounded-xl bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">New Enquiries</p>
+
           <h2 className="mt-2 text-3xl font-bold text-blue-600">{newCount}</h2>
         </div>
       </div>
@@ -203,13 +219,14 @@ Indiana Drives Team`;
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600">
                 <tr>
-                  <th className="p-4">Actions</th>
                   <th className="p-4">Customer</th>
                   <th className="p-4">Company</th>
                   <th className="p-4">Contact</th>
                   <th className="p-4">Service</th>
+                  <th className="p-4">Message</th>
                   <th className="p-4">Status</th>
                   <th className="p-4">Date</th>
+                  <th className="p-4">Actions</th>
                 </tr>
               </thead>
 
@@ -218,6 +235,7 @@ Indiana Drives Team`;
                   <tr key={item._id} className="hover:bg-slate-50">
                     <td className="p-4 font-medium text-slate-900">
                       {item.fullName}
+
                       <p className="text-xs text-slate-500">{item.email}</p>
                     </td>
 
@@ -228,6 +246,12 @@ Indiana Drives Team`;
                     <td className="p-4 text-slate-600">{item.mobile}</td>
 
                     <td className="p-4 text-slate-600">{item.service}</td>
+
+                    <td className="max-w-xs p-4 text-slate-600">
+                      <p className="whitespace-normal break-words">
+                        {item.message || "-"}
+                      </p>
+                    </td>
 
                     <td className="p-4">
                       <select
@@ -256,7 +280,7 @@ Indiana Drives Team`;
                       )}
                     </td>
 
-                    <td className="p-4 text-slate-600">
+                    <td className="whitespace-nowrap p-4 text-slate-600">
                       {new Date(item.createdAt).toLocaleDateString("en-IN")}
                     </td>
 
