@@ -98,8 +98,7 @@ export default function ContactHero() {
     <main>
       <section className="relative overflow-hidden bg-white">
         {/* Background Grid */}
-        <div className="absolute inset-0 opacity-[0.03] [background-image:linear-gradient(#000_1px,transparent_1px),linear-gradient(90deg,#000_1px,transparent_1px)] [background-size:60px_60px]" />
-
+        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(#000_1px,transparent_1px),linear-gradient(90deg,#000_1px,transparent_1px)] bg-size:60px_60px" />
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 35 }}

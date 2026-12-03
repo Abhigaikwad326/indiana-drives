@@ -248,7 +248,7 @@ Indiana Drives Team`;
                     <td className="p-4 text-slate-600">{item.service}</td>
 
                     <td className="max-w-xs p-4 text-slate-600">
-                      <p className="whitespace-normal break-words">
+                      <p className="whitespace-normal wrap-break-words">
                         {item.message || "-"}
                       </p>
                     </td>
